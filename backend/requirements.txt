@@ -1,0 +1,1 @@
+install fastapi uvicorn chromadb mysql-connector-python sqlalchemy langchain langchain-community pymupdf easyocr beautifulsoup4 requests google-generativeai python-dotenv pydantic

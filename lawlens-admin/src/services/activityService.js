@@ -1,0 +1,5 @@
+import { apiFetch } from './apiClient'
+function mapQuery(x){return {...x,userName:x.user_name||x.email||'User',date:x.created_at,responseTimeMs:'—',flagged:false}}
+export async function getAiQueries(){ const d=await apiFetch('/admin/legal-activity?limit=500').then(r=>r.json()); return (d.items||[]).map(mapQuery) }
+export async function getGeneratedDocuments(){ const d=await apiFetch('/admin/legal-activity?activity_type=generated_document&limit=500').then(r=>r.json()); return (d.items||[]).map(x=>({id:x.id,documentType:x.details,userName:x.user_name||x.email||'User',pages:'—',status:'Generated',generatedOn:x.created_at})) }
+export async function getContractAnalyses(){ const a=await apiFetch('/admin/legal-activity?activity_type=contract_analysis&limit=500').then(r=>r.json()); const b=await apiFetch('/admin/legal-activity?activity_type=contract_comparison&limit=500').then(r=>r.json()); return [...(a.items||[]),...(b.items||[])].map(x=>({id:x.id,fileName:x.details,userName:x.user_name||x.email||'User',riskLevel:'—',clausesFlagged:'—',analyzedOn:x.created_at})) }

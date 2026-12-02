@@ -1,0 +1,6 @@
+import { apiFetch } from './apiClient'
+export async function getUsers(){ const d=await (await apiFetch('/admin/users')).json(); return (d.items||[]).map(u=>({...u,status:u.status==='suspended'?'Suspended':'Active',createdOn:u.created_at,joinedOn:u.created_at,plan:'Free',city:'—',avatarColor:'#B8832D',queryCount:u.query_count||0,bookingCount:u.booking_count||0})) }
+export async function getUserById(id){ const d=await (await apiFetch(`/admin/users/${id}/history`)).json(); return d }
+export async function getUserChatHistory(id){ const d=await (await apiFetch(`/admin/users/${id}/history`)).json(); return (d.items||[]).map(x=>({...x,date:x.created_at,query:x.query,response:x.response,category:x.category||'General'})) }
+export async function getUserActivity(id){ const d=await (await apiFetch(`/admin/users/${id}/activity`)).json(); return (d.items||[]).map(x=>({...x,date:x.created_at,userName:x.user_name,activity:x.activity_type,details:x.details})) }
+export async function updateUserStatus(id,status){ const backend=status==='Suspended'?'suspended':'active'; const d=await (await apiFetch(`/admin/users/${id}/status`,{method:'PATCH',body:JSON.stringify({status:backend})})).json(); return d }

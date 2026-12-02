@@ -1,0 +1,4 @@
+import { apiFetch } from './apiClient'
+function map(c){ return {...c, userName:c.user_name || c.email || 'User', submittedOn:c.created_at, details:c.description, status:c.status==='in_progress'?'In Review':c.status.charAt(0).toUpperCase()+c.status.slice(1)} }
+export async function getComplaints(){ const d=await (await apiFetch('/admin/complaints')).json(); return (d.items||[]).map(map) }
+export async function updateComplaint(id, updates){ const statusMap={'Open':'open','In Review':'in_progress','Resolved':'resolved','Closed':'closed'}; const r=await apiFetch(`/admin/complaints/${id}`,{method:'PATCH',body:JSON.stringify({status:statusMap[updates.status]||updates.status,admin_notes:updates.admin_notes ?? updates.resolutionNotes ?? null})}); await r.json(); const d=await (await apiFetch('/admin/complaints')).json(); return map((d.items||[]).find(x=>x.id===id)) }

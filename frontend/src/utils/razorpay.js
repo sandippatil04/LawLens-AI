@@ -1,0 +1,1 @@
+export function loadRazorpay(){return new Promise((resolve,reject)=>{if(window.Razorpay)return resolve();const script=document.createElement('script');script.src='https://checkout.razorpay.com/v1/checkout.js';script.onload=resolve;script.onerror=()=>reject(new Error('Unable to load Razorpay checkout. Check your internet connection.'));document.body.appendChild(script)})}

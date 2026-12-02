@@ -164,7 +164,7 @@ You will also need the API credentials required by your configured AI and voice 
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/sandippatil04/LawLens-AI
 cd LawLens-AI
 ```
 
